@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="Chinatsvi Studio - An evolving music creation platform featuring AI music generation, virtual instruments, recording, mixing and mastering.">
+
+<meta name="theme-color" content="#080d1b">
+
+<title>Chinatsvi Studio | Create Without Limits</title>
+
+<style>
+
+:root {
+--bg:#080d1b;
+--panel:#101a2e;
+--panel2:#14213a;
+--text:#f4f7ff;
+--muted:#aab6ce;
+--blue:#55a7ff;
+--green:#63e6be;
+--gold:#f4cf75;
+--line:rgba(255,255,255,.11);
+}
+
+* {
+box-sizing:border-box;
+}
+
+html {
+scroll-behavior:smooth;
+}
+
+body {
+margin:0;
+background:
+radial-gradient(ellipse at 80% 0%,#17345c 0,transparent 38%),
+var(--bg);
+color:var(--text);
+font:16px/1.65 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+}
+
+a {
+color:inherit;
+text-decoration:none;
+}
+
+.wrap {
+width:min(1120px,calc(100% - 40px));
+margin:auto;
+}
+
+/* NAVIGATION */
+
+header {
+position:sticky;
+top:0;
+z-index:100;
+background:rgba(8,13,27,.92);
+backdrop-filter:blur(16px);
+border-bottom:1px solid var(--line);
+}
+
+nav {
+min-height:76px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px;
+}
+
+.brand {
+display:flex;
+align-items:center;
+gap:12px;
+font-weight:800;
+letter-spacing:.5px;
+}
+
+.logo {
+width:44px;
+height:44px;
+border-radius:13px;
+background:linear-gradient(135deg,var(--blue),#665dff,var(--green));
+display:grid;
+place-items:center;
+color:#07101d;
+font-size:23px;
+font-weight:900;
+}
+
+.navlinks {
+display:flex;
+gap:25px;
+color:var(--muted);
+font-size:14px;
+}
+
+.navlinks a:hover {
+color:var(--green);
+}
+
+.nav-cta {
+padding:10px 16px;
+border:1px solid #4c9eff88;
+border-radius:999px;
+font-size:14px;
+}
+
+/* HERO */
+
+.hero {
+padding:100px 0 82px;
+display:grid;
+grid-template-columns:1.12fr .88fr;
+gap:50px;
+align-items:center;
+}
+
+.eyebrow {
+color:var(--green);
+font-size:12px;
+font-weight:800;
+letter-spacing:2px;
+text-transform:uppercase;
+}
+
+h1 {
+font-size:clamp(43px,6vw,72px);
+line-height:1.04;
+letter-spacing:-2.8px;
+margin:18px 0 22px;
+}
+
+.gradient {
+background:linear-gradient(90deg,#76baff,#8b8cff 55%,#71ebc5);
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent;
+}
+
+.lead {
+font-size:18px;
+color:var(--muted);
+max-width:620px;
+}
+
+.actions {
+display:flex;
+gap:13px;
+flex-wrap:wrap;
+margin-top:30px;
+}
+
+.btn {
+display:inline-flex;
+align-items:center;
+justify-content:center;
+padding:13px 20px;
+border-radius:12px;
+font-weight:750;
+font-size:14px;
+transition:.25s;
+cursor:pointer;
+}
+
+.btn:hover {
+transform:translateY(-3px);
+filter:brightness(1.15);
+}
+
+.primary {
+background:linear-gradient(110deg,#5aaaff,#6d78ff);
+color:#07101d;
+}
+
+.secondary {
+border:1px solid var(--line);
+color:var(--text);
+}
+
+/* STUDIO VISUAL */
+
+.studio-visual {
+min-height:390px;
+border:1px solid #9bcaff2b;
+border-radius:28px;
+padding:24px;
+background:linear-gradient(145deg,#142848dd,#10162be8);
+box-shadow:0 30px 100px #0008;
+position:relative;
+overflow:hidden;
+}
+
+.studio-visual:before {
+content:"";
+position:absolute;
+width:280px;
+height:280px;
+border-radius:50%;
+background:#4f8fff30;
+filter:blur(55px);
+right:-60px;
+top:-80px;
+}
+
+.visual-top {
+display:flex;
+justify-content:space-between;
+color:var(--muted);
+font-size:12px;
+position:relative;
+}
+
+.live {
+color:var(--green);
+}
+
+.wave {
+height:180px;
+display:flex;
+align-items:center;
+justify-content:center;
+gap:5px;
+position:relative;
+margin:22px 0;
+}
+
+.wave span {
+width:5px;
+border-radius:8px;
+background:linear-gradient(180deg,#70c4ff,#7a77ff,#67e6c0);
+opacity:.9;
+}
+
+.instrument-row {
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:9px;
+position:relative;
+}
+
+.instrument {
+background:#ffffff0b;
+border:1px solid var(--line);
+border-radius:12px;
+padding:12px 7px;
+text-align:center;
+font-size:12px;
+color:#dbe6fa;
+}
+
+.instrument b {
+display:block;
+font-size:21px;
+margin-bottom:4px;
+}
+
+/* SECTIONS */
+
+section {
+padding:76px 0;
+border-top:1px solid var(--line);
+}
+
+.section-head {
+max-width:680px;
+margin-bottom:34px;
+}
+
+.section-head h2 {
+font-size:clamp(30px,4vw,43px);
+letter-spacing:-1.3px;
+line-height:1.15;
+margin:10px 0;
+}
+
+.section-head p {
+color:var(--muted);
+margin:0;
+}
+
+/* FEATURE CARDS */
+
+.grid {
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:16px;
+}
+
+.card {
+background:linear-gradient(145deg,#13213a,#0e1729);
+border:1px solid var(--line);
+border-radius:18px;
+padding:23px;
+transition:.25s;
+}
+
+.card:hover {
+transform:translateY(-5px);
+border-color:#55a7ff88;
+}
+
+.card .ico {
+font-size:25px;
+}
+
+.card h3 {
+margin:12px 0 6px;
+font-size:18px;
+}
+
+.card p {
+margin:0;
+color:var(--muted);
+font-size:14px;
+}
+
+/* ABOUT */
+
+.mission {
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:38px;
+align-items:center;
+}
+
+.mission-box {
+padding:30px;
+border-radius:22px;
+background:linear-gradient(135deg,#17365a,#17213b);
+border:1px solid #6aaeff3b;
+}
+
+.mission-box h3 {
+font-size:25px;
+line-height:1.25;
+margin:0 0 12px;
+}
+
+.mission-box p {
+color:#c2cee3;
+margin:0;
+}
+
+.pill-row {
+display:flex;
+flex-wrap:wrap;
+gap:9px;
+margin-top:20px;
+}
+
+.pill {
+font-size:12px;
+color:#dceaff;
+border:1px solid #ffffff24;
+padding:7px 11px;
+border-radius:999px;
+}
+
+/* EARLY ACCESS APP SECTION */
+
+.app-section {
+padding:55px 35px;
+border-radius:25px;
+background:linear-gradient(135deg,#142d50,#101a32);
+border:1px solid #63e6be55;
+box-shadow:0 20px 60px #0006;
+text-align:center;
+}
+
+.app-section h2 {
+font-size:clamp(30px,5vw,45px);
+margin:15px 0;
+}
+
+.app-description {
+color:var(--muted);
+max-width:720px;
+margin:0 auto 25px;
+font-size:17px;
+}
+
+.app-buttons {
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:15px;
+margin:30px 0;
+}
+
+.download-btn {
+padding:17px 30px;
+font-size:16px;
+background:linear-gradient(110deg,#63e6be,#55a7ff);
+color:#07101d;
+box-shadow:0 8px 30px #55a7ff44;
+}
+
+.feedback-btn {
+padding:17px 25px;
+font-size:16px;
+}
+
+.app-labels {
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:12px;
+margin-top:25px;
+}
+
+.notice {
+margin-top:30px;
+padding:18px;
+border-radius:14px;
+background:#ffffff09;
+border:1px solid #ffffff15;
+text-align:left;
+}
+
+.notice strong {
+color:var(--gold);
+}
+
+.notice p {
+color:var(--muted);
+font-size:13px;
+margin:8px 0 0;
+}
+
+/* CONTACT */
+
+.contact {
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:24px;
+}
+
+.contact-card {
+background:#101a2e;
+border:1px solid var(--line);
+padding:24px;
+border-radius:18px;
+}
+
+.contact-card p {
+color:var(--muted);
+margin-bottom:0;
+}
+
+.contact-card a {
+color:var(--green);
+overflow-wrap:anywhere;
+}
+
+/* FOOTER */
+
+footer {
+padding:28px 0;
+color:#8492ad;
+font-size:13px;
+border-top:1px solid var(--line);
+}
+
+.foot {
+display:flex;
+justify-content:space-between;
+gap:15px;
+flex-wrap:wrap;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media(max-width:800px) {
+
+.hero {
+grid-template-columns:1fr;
+padding:70px 0 55px;
+gap:35px;
+}
+
+.studio-visual {
+min-height:340px;
+}
+
+.grid {
+grid-template-columns:repeat(2,1fr);
+}
+
+.mission,
+.contact {
+grid-template-columns:1fr;
+}
+
+.navlinks {
+display:none;
+}
+
+.app-section {
+padding:35px 22px;
+}
+
+}
+
+@media(max-width:520px) {
+
+.wrap {
+width:min(100% - 30px,1120px);
+}
+
+nav {
+min-height:66px;
+}
+
+.hero {
+padding-top:58px;
+}
+
+h1 {
+letter-spacing:-1.8px;
+}
+
+.grid {
+grid-template-columns:1fr;
+}
+
+.studio-visual {
+padding:17px;
+}
+
+.instrument-row {
+grid-template-columns:repeat(2,1fr);
+}
+
+section {
+padding:58px 0;
+}
+
+.app-buttons {
+flex-direction:column;
+}
+
+.app-buttons .btn {
+width:100%;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+<div class="wrap">
+
+<nav>
+
+<a class="brand" href="#home">
+<span class="logo">C</span>
+<span>CHINATSVI STUDIO</span>
+</a>
+
+<div class="navlinks">
+<a href="#about">About</a>
+<a href="#technology">Technology</a>
+<a href="#app">Download App</a>
+<a href="#contact">Contact</a>
+</div>
+
+<a class="nav-cta" href="mailto:chinatsvieno@gmail.com">
+Get in touch
+</a>
+
+</nav>
+
+</div>
+</header>
+
+
+<main>
+
+<!-- HERO SECTION -->
+
+<div class="wrap hero" id="home">
+
+<div>
+
+<div class="eyebrow">
+Music Technology · Creative Tools
+</div>
+
+<h1>
+Create music.<br>
+<span class="gradient">Your way.</span>
+</h1>
+
+<p class="lead">
+Welcome to Chinatsvi Studio, an evolving music creation platform bringing AI-assisted music generation, virtual instruments, vocal recording and audio production tools together.
+</p>
+
+<div class="actions">
+
+<a class="btn primary" href="#technology">
+Explore Our Technology
+</a>
+
+<a class="btn secondary" href="#app">
+Download Android App
+</a>
+
+</div>
+
+</div>
+
+
+<div class="studio-visual">
+
+<div class="visual-top">
+<span>CHINATSVI · CREATIVE WORKSPACE</span>
+<span class="live">● IN DEVELOPMENT</span>
+</div>
+
+<div class="wave">
+
+<span style="height:28px"></span>
+<span style="height:48px"></span>
+<span style="height:82px"></span>
+<span style="height:55px"></span>
+<span style="height:112px"></span>
+<span style="height:145px"></span>
+<span style="height:95px"></span>
+<span style="height:58px"></span>
+<span style="height:125px"></span>
+<span style="height:165px"></span>
+<span style="height:110px"></span>
+<span style="height:72px"></span>
+<span style="height:138px"></span>
+<span style="height:88px"></span>
+<span style="height:48px"></span>
+<span style="height:105px"></span>
+<span style="height:150px"></span>
+<span style="height:92px"></span>
+<span style="height:56px"></span>
+<span style="height:32px"></span>
+
+</div>
+
+<div class="instrument-row">
+
+<div class="instrument">
+<b>🎸</b>Guitar
+</div>
+
+<div class="instrument">
+<b>🎹</b>Keyboard
+</div>
+
+<div class="instrument">
+<b>🥁</b>Drums
+</div>
+
+<div class="instrument">
+<b>🎙️</b>Voice
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ABOUT SECTION -->
+
+<section id="about">
+
+<div class="wrap mission">
+
+<div class="section-head">
+
+<div class="eyebrow">Who We Are</div>
+
+<h2>
+Making Music Creation More Accessible.
+</h2>
+
+<p>
+Chinatsvi Studio is an independent music technology project focused on developing practical and accessible tools for musicians, aspiring artists, producers and content creators.
+</p>
+
+</div>
+
+<div class="mission-box">
+
+<h3>Our Mission</h3>
+
+<p>
+Our mission is to help more people turn musical ideas into creative projects, whether they are experimenting with instruments, recording vocals or exploring AI-assisted music production.
+</p>
+
+<div class="pill-row">
+
+<span class="pill">Creativity First</span>
+<span class="pill">Accessible Tools</span>
+<span class="pill">Built for Creators</span>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- TECHNOLOGY SECTION -->
+
+<section id="technology">
+
+<div class="wrap">
+
+<div class="section-head">
+
+<div class="eyebrow">What We're Building</div>
+
+<h2>
+A Connected Music-Making Experience.
+</h2>
+
+<p>
+Our development roadmap brings different creative workflows into one mobile music studio. Features are being developed and availability may vary by release.
+</p>
+
+</div>
+
+
+<div class="grid">
+
+<article class="card">
+
+<div class="ico">✨</div>
+
+<h3>AI Music Generation</h3>
+
+<p>
+Explore turning musical ideas, descriptions and creative direction into original music using AI-powered tools.
+</p>
+
+</article>
+
+
+<article class="card">
+
+<div class="ico">🎸</div>
+
+<h3>Virtual Instruments</h3>
+
+<p>
+Play and experiment with digital instruments, including guitar, keyboard, drums and marimba.
+</p>
+
+</article>
+
+
+<article class="card">
+
+<div class="ico">🎙️</div>
+
+<h3>Voice Recording</h3>
+
+<p>
+Capture vocal ideas and recordings as part of your personal music-making workflow.
+</p>
+
+</article>
+
+
+<article class="card">
+
+<div class="ico">🎚️</div>
+
+<h3>Mixing and Editing</h3>
+
+<p>
+Arrange audio tracks and shape creative projects with accessible editing and mixing tools.
+</p>
+
+</article>
+
+
+<article class="card">
+
+<div class="ico">🎧</div>
+
+<h3>Audio Enhancement</h3>
+
+<p>
+Explore tools designed to help creators refine recordings and improve the sound of their projects.
+</p>
+
+</article>
+
+
+<article class="card">
+
+<div class="ico">📱</div>
+
+<h3>Mobile-First Studio</h3>
+
+<p>
+Bring music creation tools together in an Android-focused experience designed for creators on the move.
+</p>
+
+</article>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ANDROID APP EARLY ACCESS -->
+
+<section id="app">
+
+<div class="wrap">
+
+<div class="app-section">
+
+<div class="eyebrow">
+EARLY ACCESS · VERSION 1.0.0
+</div>
+
+<h2>
+Experience Chinatsvi Studio
+</h2>
+
+<p class="app-description">
+Be among the first to explore Chinatsvi Studio for Android. Discover music creation tools, experiment with available features and help us shape the future of our music production platform.
+</p>
+
+
+<div class="app-buttons">
+
+<a
+href="https://www.mediafire.com/file/z3cr4dqi0whd3nk/music-studio.v1.0.0.apk/file"
+target="_blank"
+rel="noopener noreferrer"
+class="btn download-btn">
+
+⬇ DOWNLOAD & TEST APP
+
+</a>
+
+
+<a
+href="mailto:chinatsvieno@gmail.com?subject=Chinatsvi%20Studio%20Tester%20Feedback"
+class="btn secondary feedback-btn">
+
+✉ SEND FEEDBACK
+
+</a>
+
+</div>
+
+
+<div class="app-labels">
+
+<span class="pill">📱 Android App</span>
+
+<span class="pill">🚀 Version 1.0.0</span>
+
+<span class="pill">🧪 Testing Release</span>
+
+<span class="pill">🎵 Music Technology</span>
+
+</div>
+
+
+<div class="notice">
+
+<strong>
+⚠ IMPORTANT: DEVELOPMENT VERSION
+</strong>
+
+<p>
+Chinatsvi Studio is currently under development. This is an early testing release. Some features may be incomplete, unstable or unavailable. Please test the available features and report any problems or suggestions. Your feedback will help us improve future releases.
+</p>
+
+</div>
+
+
+<p style="
+color:#63e6be;
+font-size:13px;
+margin-top:25px;
+">
+Built for creators. Powered by creativity.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- CONTACT SECTION -->
+
+<section id="contact">
+
+<div class="wrap">
+
+<div class="section-head">
+
+<div class="eyebrow">Connect With Us</div>
+
+<h2>
+Let's Build Better Creative Tools.
+</h2>
+
+<p>
+For developer partnerships, technology integrations, product enquiries, feedback or collaboration opportunities, please contact us.
+</p>
+
+</div>
+
+
+<div class="contact">
+
+<div class="contact-card">
+
+<strong>Developer & Project Contact</strong>
+
+<p>
+<a href="mailto:chinatsvieno@gmail.com">
+chinatsvieno@gmail.com
+</a>
+</p>
+
+</div>
+
+
+<div class="contact-card">
+
+<strong>Partnership Enquiries</strong>
+
+<p>
+We welcome discussions with music technology providers about authorized API access, integration requirements and suitable developer programmes.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<div class="wrap foot">
+
+<span>
+© <span id="year"></span> Chinatsvi Studio. All rights reserved.
+</span>
+
+<span>
+Independent Music Technology Project · In Development
+</span>
+
+</div>
+
+</footer>
+
+
+<script>
+
+document.getElementById("year").textContent =
+new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
